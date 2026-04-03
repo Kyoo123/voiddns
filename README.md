@@ -303,3 +303,5 @@ For issues or questions:
 - **openpyxl**: Excel file generation
 - **crt.sh**: Certificate Transparency log API
 - **Cloudflare**: Default DNS resolver (1.1.1.1)
+
+Designed and deployed as part of my homelab infrastructure, with AI-assisted code generation.
