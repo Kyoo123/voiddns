@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoidDNS - DNS Scanner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="#366092"/>
+                    <path d="M20 10L10 16V24L20 30L30 24V16L20 10Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20 20L10 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20 20L30 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20 20V30" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1>VoidDNS</h1>
+            </div>
+            <p class="tagline">Comprehensive DNS Record Scanner</p>
+        </header>
+
+        <!-- Main Card -->
+        <div class="card">
+            <div class="card-content">
+                <h2>Scan Domain</h2>
+                <p class="description">
+                    Enter a domain name to discover subdomains and download all DNS records as an Excel file.
+                </p>
+
+                <!-- Scan Form -->
+                <form id="scanForm">
+                    <div class="form-group">
+                        <label for="domain">Domain Name</label>
+                        <input
+                            type="text"
+                            id="domain"
+                            name="domain"
+                            placeholder="e.g., example.com"
+                            required
+                            autocomplete="off"
+                        >
+                        <span class="hint">Enter domain without http:// or https://</span>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input
+                                type="checkbox"
+                                id="enableSubdomainDiscovery"
+                                name="enableSubdomainDiscovery"
+                                checked
+                            >
+                            <span>Enable Subdomain Discovery</span>
+                        </label>
+                        <span class="hint">Uses Certificate Transparency logs and wordlist brute force</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customResolver">Custom DNS Resolver (Optional)</label>
+                        <input
+                            type="text"
+                            id="customResolver"
+                            name="customResolver"
+                            placeholder="e.g., 1.1.1.1 (default)"
+                            autocomplete="off"
+                        >
+                        <span class="hint">Leave empty to use default resolver (1.1.1.1)</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="scanButton">
+                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 3L5 7H8V14H10V7H13L9 3Z" fill="currentColor"/>
+                            <path d="M5 17H13V15H5V17Z" fill="currentColor"/>
+                        </svg>
+                        Scan and Download Excel
+                    </button>
+                </form>
+
+                <!-- Progress Indicator -->
+                <div id="progressContainer" class="progress-container" style="display: none;">
+                    <div class="progress-bar">
+                        <div id="progressBar" class="progress-fill"></div>
+                    </div>
+                    <p id="progressText" class="progress-text">Initializing scan...</p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorContainer" class="error-container" style="display: none;">
+                    <svg class="error-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="2"/>
+                        <path d="M10 6V11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="10" cy="14" r="1" fill="currentColor"/>
+                    </svg>
+                    <span id="errorText"></span>
+                </div>
+
+                <!-- Success Message -->
+                <div id="successContainer" class="success-container" style="display: none;">
+                    <svg class="success-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="2"/>
+                        <path d="M6 10L9 13L14 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span id="successText"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🔍</div>
+                <h3>Subdomain Discovery</h3>
+                <p>Certificate Transparency logs + wordlist brute force</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h3>19 Record Types</h3>
+                <p>A, AAAA, MX, NS, TXT, CAA, SOA, CNAME, and more</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast & Async</h3>
+                <p>Concurrent DNS queries for maximum performance</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📁</div>
+                <h3>Excel Export</h3>
+                <p>Organized sheets with summary and detailed records</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>VoidDNS Scanner v1.0.0 | Built with FastAPI & Python</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
